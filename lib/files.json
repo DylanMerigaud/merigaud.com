@@ -50,5 +50,9 @@
   {
     "title": "Your customer's sworn payments to you in its Chapter 11 case",
     "url": "https://bankrupt-customer-payments.merigaud.com"
+  },
+  {
+    "title": "Your shredding invoice, checked against Shred-it's own fee schedule",
+    "url": "https://shredding-invoice-overcharges.merigaud.com"
   }
 ]
