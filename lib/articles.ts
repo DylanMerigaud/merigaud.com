@@ -748,7 +748,7 @@ await this.captureService_.create({ /* ... */ })`,
       },
       {
         kind: "aside",
-        text: "Freezing at init is the honest trade-off: deterministic, auditable, and it declines part of the list above on purpose. Each of the six still needs an answer, and the freeze is what decides most of them.",
+        text: "Freezing at init is the honest trade-off: deterministic, auditable, and it declines part of the list above on purpose. Each of the six still needs an answer, and the freeze decides two of them: an edit after approval, and an answer changed two steps back.",
       },
       {
         kind: "h2",
