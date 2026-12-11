@@ -48,10 +48,6 @@
     "url": "https://tax-credit-properties.merigaud.com"
   },
   {
-    "title": "Vehicles registered near your shop, by make, year and fuel",
-    "url": "https://zip-vehicle-counts.merigaud.com"
-  },
-  {
     "title": "Your shredding invoice, checked against Shred-it's own fee schedule",
     "url": "https://shredding-invoice-overcharges.merigaud.com"
   }
