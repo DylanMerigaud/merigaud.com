@@ -4,7 +4,7 @@
     "url": "https://campaign-print-spending.merigaud.com"
   },
   {
-    "title": "Commercial parking lots within 10 miles of you, ranked by size",
+    "title": "Commercial parking lots near you, ranked by size, with owners",
     "url": "https://parking-lot-owners.merigaud.com"
   },
   {
@@ -24,7 +24,7 @@
     "url": "https://nonprofit-event-food-spend.merigaud.com"
   },
   {
-    "title": "Nursing homes near your shop cited for sprinklers, alarms, fire doors",
+    "title": "Nursing homes near your shop that CMS cited on fire safety",
     "url": "https://cited-nursing-homes.merigaud.com"
   },
   {
@@ -46,5 +46,9 @@
   {
     "title": "Your OSHA 300A: filed for 2024, missing from the 2025 file",
     "url": "https://missed-osha-300a-filing.merigaud.com"
+  },
+  {
+    "title": "Your SBIR patents that lack the government support statement",
+    "url": "https://sbir-patents-missing-clause.merigaud.com"
   }
 ]
