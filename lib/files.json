@@ -4,6 +4,10 @@
     "url": "https://campaign-print-spending.merigaud.com"
   },
   {
+    "title": "Commercial pools the county cited within 10 miles of your shop",
+    "url": "https://commercial-pool-violations.merigaud.com"
+  },
+  {
     "title": "Homes ruled substantially damaged within 20 miles of your yard",
     "url": "https://substantially-damaged-homes.merigaud.com"
   },
@@ -22,9 +26,5 @@
   {
     "title": "Your aviso de privacidad, checked line by line against the 2025 law",
     "url": "https://revision-aviso-de-privacidad.merigaud.com"
-  },
-  {
-    "title": "Your SBIR patents that lack the government support statement",
-    "url": "https://sbir-patents-missing-clause.merigaud.com"
   }
 ]
