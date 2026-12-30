@@ -126,7 +126,7 @@ OCR alone, min confidence 10 and up            0.000   0.0000`,
       },
       {
         kind: "p",
-        text: "It won on ground built to favour it. For a while the limits file said so as a hypothesis, which is the polite way of shelving a problem.",
+        text: "The last row looks wrong and is not. No setting of OCR alone at confidence 10 and up kept its false positives under my ceiling of 0.2% per target: OCR reads some filled fields at low confidence (a field with one box per character, for example), the floor drops those words, and the filled field is called empty. The only threshold left that raises no false alarm is one that never fires, and that is a recall of 0. The ink sensor won on ground built to favour it. For a while the limits file said so as a hypothesis, which is the polite way of shelving a problem.",
       },
       {
         kind: "h2",
@@ -169,17 +169,18 @@ per-zone OCR                             0.106            [0.066, 0.165]`,
       {
         kind: "code",
         lang: "text",
-        caption: "Recall by parasitic ink level on the damaged field, 27 cells x 3 seeds",
+        caption:
+          "Recall by parasitic ink level on the damaged field, 27 cells x 3 seeds (ink row: all three shapes, v0.2.0)",
         code: `sensor                         clean  at 0.2% ink  at 1%  at 4%  false positives at 4%
 -----------------------------  -----  -----------  -----  -----  ---------------------
-ink, threshold 128 (retained)  1.000  0.333        0.000  0.000  0.000
+ink, threshold 128 (retained)  1.000  0.667        0.333  0.000  0.000
 union, confidence 0            1.000  0.778        0.679  0.519  0.296
 full-page OCR                  1.000  1.000        1.000  0.778  0.556
 per-zone OCR                   1.000  0.778        0.679  0.630  0.481`,
       },
       {
         kind: "p",
-        text: "Past 1% of foreign ink on the damaged field, the retained sensor is completely blind. In exchange it never cries wolf, at any level, while the word sensors raise false alarms on 30 to 56% of clean pages at 4%. One of those degrades a gate. The other destroys it.",
+        text: "The ink row comes from a second run, published in v0.2.0 of the repo. The first one picked the ink shape from the seed, so the fold shadow never ran, and it read 0.333, 0.000 and 0.000. The three word sensor rows are still from that first run, on the speck and the stroke only. Split by shape, the ink sensor catches 27 of 27 folds at 1%, 0 of 27 specks and 0 of 27 strokes, and at 4% it catches none of the three. The percentages here are the dose painted on the field, while the 0.323% and 0.380% of the cliff above are what the sensor measures after the scan has blurred, compressed and thresholded the page. A stroke painted at 0.2% was missed 27 times out of 27, while a fold and a speck at the same dose were caught every time, so the shape matters too. At 4%, the retained sensor is completely blind. In exchange it raised no false alarm at any level, while at 4% the word sensors call 30 to 56% of correctly filled fields empty. One of those degrades a gate. The other destroys it.",
       },
       {
         kind: "p",
@@ -191,7 +192,7 @@ per-zone OCR                   1.000  0.778        0.679  0.630  0.481`,
       },
       {
         kind: "p",
-        text: "What changed is what ships beside the number. `thresholds.json` now carries `recall_with_ink_on_the_damaged_field` in the same object as `recall`, so the required-field entry reads 1.0 and 0.0 next to each other and nobody can quote the first without meeting the second. If your scans come off a dirty glass, full-page OCR is the sensor to prefer, and you pay for it in false alarms. That trade is yours. The measurement is there so you can make it.",
+        text: "What changed is what ships beside the number. `thresholds.json` now carries `recall_with_ink_on_the_damaged_field` in the same object as `recall`, so the required-field entry reads 1.0 next to the values above and nobody can quote the first without meeting the second. If your scans come off a dirty glass, full-page OCR is the sensor to prefer, and you pay for it in false alarms. That trade is yours. The measurement is there so you can make it.",
       },
       {
         kind: "h2",
@@ -225,7 +226,7 @@ per-zone OCR                   1.000  0.778        0.679  0.630  0.481`,
       },
       {
         kind: "p",
-        text: "Repo read 2026-08-27 at [github.com/DylanMerigaud/dossier-preflight](https://github.com/DylanMerigaud/dossier-preflight), HEAD `42732f0`, public, local tooling only and no remote service. Grid: `grid/run.py`, 384 cells (angle x dpi x JPEG quality x noise) x 3 seeds = 1152 dossiers and 14,976 image readings (the first 13,824 took 121 minutes on 13 workers); 864 of those dossiers fall inside the nominal domain of 150 dpi and up. Thresholds are written by `grid/analyze.py --publish` into `thresholds.json` and `LIMITS.md`, calibrated on seeds 11 and 23, with the published figure measured on seed 37, never looked at while choosing. Operating point rule: the highest recall holding a false positive rate under 0.2% per target. Two thresholds do not come from their own curve and the file says so: `expiry` is frozen at zero by definition, and `resolution` is set at the other checks' readability floor minus 1%. Parasitic ink probe: `parasitic-ink-probe/experiment.py`, 528 readings on a `git archive` of commit `3a4e682`, measured 2026-08-21, two cells, six seeds, seven intensities plus a no-parasite control, target field `employment` / City or Town. Fifth-factor replay: `grid/run.py --parasite`, 108 cells x 3 ink levels x 3 seeds, 12,636 readings; targeted run: `grid/target_parasite.py`, 27 cells x 3 seeds, commit `aa7e0ed`. Corpus: four blank forms exactly as their administration publishes them, the W-9 and its Spanish edition (IRS) and the I-9 (USCIS) in the public domain, Cerfa 14011*02 under Etalab Open Licence 2.0, with producer, source, retrieval date, licence and sha256 recorded in `corpus/CORPUS.md`. One fictional dossier, one invented person, one defect per check. No real scan and no document ever issued to anybody entered the measurement, so a recall of 1.000 here is that of the same defect seen 864 times, not of 864 different defects.",
+        text: "Repo read 2026-08-27 at [github.com/DylanMerigaud/dossier-preflight](https://github.com/DylanMerigaud/dossier-preflight), HEAD `42732f0`, public, local tooling only and no remote service. Grid: `grid/run.py`, 384 cells (angle x dpi x JPEG quality x noise) x 3 seeds = 1152 dossiers and 14,976 image readings (the first 13,824 took 121 minutes on 13 workers); 864 of those dossiers fall inside the nominal domain of 150 dpi and up. Thresholds are written by `grid/analyze.py --publish` into `thresholds.json` and `LIMITS.md`, calibrated on seeds 11 and 23, with the published figure measured on seed 37, never looked at while choosing. Operating point rule: the highest recall holding a false positive rate under 0.2% per target. Two thresholds do not come from their own curve and the file says so: `expiry` is frozen at zero by definition, and `resolution` is set at the other checks' readability floor minus 1%. Parasitic ink probe: `parasitic-ink-probe/experiment.py`, 528 readings on a `git archive` of commit `3a4e682`, measured 2026-08-21, two cells, six seeds, seven intensities plus a no-parasite control, target field `employment` / City or Town. Fifth-factor replay: `grid/run.py --parasite`, 108 cells x 3 ink levels x 3 seeds, 12,636 readings; targeted run: `grid/target_parasite.py`, 27 cells x 3 seeds, commit `aa7e0ed`; the ink row with all three shapes: `grid/results/target_parasite_all_shapes.json`, v0.2.0. Corpus: four blank forms exactly as their administration publishes them, the W-9 and its Spanish edition (IRS) and the I-9 (USCIS) in the public domain, Cerfa 14011*02 under Etalab Open Licence 2.0, with producer, source, retrieval date, licence and sha256 recorded in `corpus/CORPUS.md`. One fictional dossier, one invented person, one defect per check. No real scan and no document ever issued to anybody entered the measurement, so a recall of 1.000 here is that of the same defect seen 864 times, not of 864 different defects.",
       },
     ],
   },
@@ -258,7 +259,7 @@ per-zone OCR                   1.000  0.778        0.679  0.630  0.481`,
       },
       {
         kind: "p",
-        text: 'The proximate cause was a bug, not a policy. The sitemap listed the pages under the apex domain (rentalreels.com), the apex 307-redirects to www, and the www page that actually served content declared its own canonical back at the apex. Google had no way out of that loop: fetch the apex, get redirected, land on a page whose canonical tag says "the real one is over there," repeat. Fixed on 2026-08-23 in commit `ac1117c9`, one host chosen (www, the domain the hosting config already served in production) and every canonical pointed the right way.',
+        text: 'What I found when I looked was a bug in what the site told Google. The sitemap listed the pages under the apex domain (rentalreels.com), the apex 307-redirects to www, and the www page that actually served content declared its own canonical back at the apex. Two hosts, each pointing at the other. I cannot say the bug is why the pages were never crawled: to see the redirect or the canonical, Google has to fetch a page first, and the report says it had not. Search Console gives no reason for "Discovered, currently not indexed". What I can say is that every URL I had submitted was one that redirected. Fixed on 2026-08-23 in commit `ac1117c9`, one host chosen (www, the domain the hosting config already served in production) and every canonical pointed the right way.',
       },
       {
         kind: "h2",
@@ -267,7 +268,7 @@ per-zone OCR                   1.000  0.778        0.679  0.630  0.481`,
       },
       {
         kind: "p",
-        text: "With the redirect loop closed, Google was about to crawl thirty city pages for the first time in the site's history. Before that happened, I ran the served HTML through a thin-content and near-duplicate check. Measured 2026-08-25, commit `5cd74a82`:",
+        text: "With the hosts agreeing, I was about to ask Google to crawl thirty city pages for the first time. Before that, I ran the served HTML through a thin-content and near-duplicate check. Measured 2026-08-25, commit `5cd74a82`:",
       },
       {
         kind: "aside",
@@ -434,17 +435,17 @@ per-zone OCR                   1.000  0.778        0.679  0.630  0.481`,
   },
   {
     slug: "what-one-eval-pass-costs",
-    title: "One pass of my eval bills $9.14 on the API and $0 through the CLI",
+    title: "One pass of my eval: $9.14 at API prices, $0 through the CLI",
     metaTitle: "What one eval pass costs: Claude Code CLI vs the API | Dylan Mérigaud",
     metaDescription:
       "27 calls, same model. The CLI bills the subscription while printing the API-equivalent cost, and one env var can silently bill the wrong account.",
-    lead: "One pass of my board eval bills $9.14 on the Anthropic API. Through Claude Code it bills $0. Same model, claude-opus-4-8.",
+    lead: "One pass of my board eval comes to $9.14 at Anthropic API prices. Through Claude Code, on my subscription, it bills $0. Same model, claude-opus-4-8.",
     publishedAt: "2026-07-27",
     tags: ["ai", "evals", "claude", "tooling"],
     blocks: [
       {
         kind: "p",
-        text: "That is 27 calls, and it is not an estimate. The CLI prints a `total_cost_usd` in its envelope: what the run would have cost on the API. It bills the subscription instead, so the number is a receipt for money nobody spent.",
+        text: "That is 27 calls. The $9.14 is not an invoice: the CLI prints a `total_cost_usd` in its envelope, and [Claude Code's documentation](https://code.claude.com/docs/en/agent-sdk/cost-tracking) calls that field a client-side estimate, computed from a price table and not from billing data. I never ran the same pass on the API to compare. The run itself counted against my subscription's usage.",
       },
       {
         kind: "h2",
@@ -483,11 +484,11 @@ per-zone OCR                   1.000  0.778        0.679  0.630  0.481`,
       },
       {
         kind: "p",
-        text: 'This is a dev-loop tool. Anthropic\'s consumer terms prohibit automated access "except when you are accessing our Services via an Anthropic API Key or where we otherwise explicitly permit it", and the commercial terms governing API use do not cover consumer subscriptions. An eval runner on my own machine is the CLI used as designed. A shipped service is not.',
+        text: 'This is a dev-loop tool. Anthropic\'s [consumer terms](https://www.anthropic.com/legal/consumer-terms) prohibit automated access "except when you are accessing our Services via an Anthropic API Key or where we otherwise explicitly permit it", and the commercial terms governing API use do not cover consumer subscriptions. Claude Code documents [a non-interactive mode](https://code.claude.com/docs/en/headless) for scripts, and I read that as covering an eval runner on my own machine, on my own account. That is my reading, not a permission Anthropic gave me, so check the terms for your own case. A service shipped to other people goes on the API.',
       },
       {
         kind: "p",
-        text: "Iterate on the CLI, ship on the API, and read the `total_cost_usd` of every pass: it is the one place the CLI tells you what the same run would cost in production.",
+        text: "Iterate on the CLI, ship on the API, and read the `total_cost_usd` of every pass: it is a quick estimate of what the same run would cost on the API, before you commit to it.",
       },
       {
         kind: "p",
@@ -653,7 +654,7 @@ await this.captureService_.create({ /* ... */ })`,
       },
       {
         kind: "p",
-        text: "The same shape appears in refunds and in two promotion-budget counters. The gateway does not save you: the bundled Stripe provider swallows the already-captured error, so both capture rows persist, and each refund row carries its own idempotency key, so `stripe.refunds.create` moves real money twice. I filed the cluster upstream with a failing test that drops straight into Medusa's own concurrency test block; it is filed, not yet triaged, so judge it by the test: [medusajs/medusa#16012](https://github.com/medusajs/medusa/issues/16012).",
+        text: "The same shape appears in refunds and in two promotion-budget counters. The gateway only saves you in part: the bundled Stripe provider swallows the already-captured error, so both capture rows persist, and each refund row carries its own idempotency key, so Stripe reads two refund calls as two refunds. It refuses one that goes past what is left on the charge, but it pays both when they fit: a 40 refund submitted twice on a 100 charge returns 80. I filed the cluster upstream with a failing test that drops straight into Medusa's own concurrency test block; it is filed, not yet triaged, so judge it by the test: [medusajs/medusa#16012](https://github.com/medusajs/medusa/issues/16012).",
       },
       {
         kind: "h2",
